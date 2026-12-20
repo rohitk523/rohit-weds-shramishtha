@@ -10,28 +10,15 @@ const body = document.body;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-// Marathi first; the choice is remembered on this phone.
-const root = document.documentElement;
-function setLang(lang) {
-  root.dataset.lang = root.lang = lang;
-  $("lang").textContent = lang === "mr" ? "English" : "मराठी";
-  try {
-    localStorage.setItem("lang", lang);
-  } catch {
-    // Private browsing: the page still works, it just forgets the choice.
-  }
-}
-let savedLang = null;
-try {
-  savedLang = localStorage.getItem("lang");
-} catch {
-  savedLang = null;
-}
-setLang(savedLang === "en" ? "en" : "mr");
-$("lang").addEventListener("click", () => {
-  setLang(root.lang === "mr" ? "en" : "mr");
-  tick();
-});
+// Each language has its own page; this only picks the countdown's words.
+const lang = document.documentElement.lang;
+
+// Petals drift down the first screen
+const PETALS = 11;
+$("petals").innerHTML = Array.from({ length: PETALS }, (_, i) => {
+  const seconds = 9 + Math.random() * 8;
+  return `<i style="left:${(i / PETALS) * 100 - 6}%;animation-duration:${seconds}s;animation-delay:${-Math.random() * seconds}s"></i>`;
+}).join("");
 
 // Music starts with the tap on the seal, because phones block sound before one.
 const song = MUSIC ? new Audio(MUSIC) : null;
@@ -90,10 +77,10 @@ function tick() {
   const left = Math.floor((WEDDING - Date.now()) / 1000);
   $("counting").hidden = left <= 0;
   if (left <= 0) return;
-  const digits = new Intl.NumberFormat(root.lang === "mr" ? "mr-IN-u-nu-deva" : "en-IN", { minimumIntegerDigits: 2 });
+  const digits = new Intl.NumberFormat(lang === "mr" ? "mr-IN-u-nu-deva" : "en-IN", { minimumIntegerDigits: 2 });
   const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
   $("count").innerHTML = values
-    .map((n, i) => `<div><b>${digits.format(n)}</b>${UNITS[root.lang][i]}</div>`)
+    .map((n, i) => `<div><b>${digits.format(n)}</b>${UNITS[lang][i]}</div>`)
     .join("");
 }
 tick();

@@ -1,5 +1,8 @@
 # Rohit & Shramishtha
 
-Our wedding invitation: https://rohitk523.github.io/rohit-weds-shramishtha/
+Our wedding invitation:
 
-Plain HTML, CSS and JavaScript, no build step. All wording is in `index.html`, Marathi and English side by side.
+- Marathi: https://rohitk523.github.io/rohit-weds-shramishtha/
+- English: https://rohitk523.github.io/rohit-weds-shramishtha/en/
+
+Plain HTML, CSS and JavaScript. Both pages are generated from one template, so edit the template and not the two `index.html` files.

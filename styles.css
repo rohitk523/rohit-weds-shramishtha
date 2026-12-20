@@ -1,7 +1,6 @@
 :root{color-scheme:light;--script:"Great Vibes","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif}
 :root{--ink:#2f3b2a;--deep:#3f5237;--deep2:#2d3c27;--paper:#f8f3e8;--tint:#e9ebdc;--gold:#80601f;--shine:#d9c48c;--a:#5d7350;--b:#a9ba94;--line:#c3ab72}
-:root[data-lang=mr]{--script:"Rozha One","Tiro Devanagari Marathi",serif;--serif:"Tiro Devanagari Marathi","Cormorant Garamond",serif}
-[data-lang=mr] [lang=en],[data-lang=en] [lang=mr]:not(.shloka){display:none}
+:root[lang=mr]{--script:"Rozha One","Tiro Devanagari Marathi",serif;--serif:"Tiro Devanagari Marathi","Cormorant Garamond",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep2);color:var(--ink);font:500 19px/1.5 var(--serif);text-align:center;overflow-x:clip}
 body.closed{overflow:hidden;height:100svh}
@@ -68,53 +67,57 @@ section{padding:64px 28px}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .count div{background:var(--deep);color:#fffaf0;border-radius:10px;padding:12px 2px;font-size:16px;line-height:1.2}
 .count b{display:block;font-size:36px;line-height:1;font-weight:600;font-variant-numeric:lining-nums tabular-nums;color:var(--shine)}
-.line{list-style:none;margin:0 auto;padding:0;width:max-content;max-width:100%;text-align:left}
-.line li{position:relative;padding:0 0 26px 30px;border-left:1.5px solid var(--gold)}
-.line li:last-child{border-color:transparent;padding-bottom:0}
-.line li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--deep)}
 footer{padding:64px 28px 44px;background:var(--deep);color:#fffaf0}
 .names{font-family:var(--script);font-size:44px;line-height:1.2;color:var(--shine);margin-bottom:10px}
 footer .quiet{margin:22px auto 14px}
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
-#lang{position:absolute;z-index:7;top:12px;right:max(12px,calc(50% - 228px));min-height:40px;padding:4px 16px;border:1px solid var(--line);border-radius:22px;background:#fffaf0e6;color:var(--deep2);font-size:16px}
-[data-lang=mr] body{font-size:18px;line-height:1.65}
-[data-lang=mr] h2{font-size:35px;line-height:1.3}
-[data-lang=mr] h1{font-size:clamp(46px,14.6vw,68px);line-height:1.15}
-.line b,.big{display:block;font-size:24px;font-weight:600;line-height:1.35}
-[data-lang=mr] .lead{font-style:normal}
-[data-lang=mr] .welcome{font-size:21px;line-height:1.65}
-h3{font-size:20px;font-weight:600;margin:0 0 20px;color:var(--gold)}
-ol+h3{margin-top:40px}
+#lang{display:grid;place-items:center;text-decoration:none;position:absolute;z-index:7;top:12px;right:max(12px,calc(50% - 228px));min-height:40px;padding:4px 16px;border:1px solid var(--line);border-radius:22px;background:#fffaf0e6;color:var(--deep2);font-size:16px}
+[lang=mr] body{font-size:18px;line-height:1.65}
+[lang=mr] h2{font-size:35px;line-height:1.3}
+[lang=mr] h1{font-size:clamp(46px,14.6vw,68px);line-height:1.15}
+.big{font-size:26px;font-weight:600;line-height:1.35}
+[lang=mr] .lead{font-style:normal}
+[lang=mr] .welcome{font-size:21px;line-height:1.65}
 .ganesha{display:block;width:min(82%,310px);height:auto;margin:-14px auto 18px;mix-blend-mode:multiply}
-.person{margin-top:38px}
-.person h2{margin:0;font-size:46px}
-[data-lang=mr] .person h2{font-size:42px}
-.person small{font:500 18px var(--serif)}
-.degree{font:500 18px "Cormorant Garamond",serif;color:var(--gold);margin-bottom:8px}
-.amp{font:400 46px/1 "Great Vibes",cursive;color:var(--gold);margin:26px 0 -18px}
 #date:not(.done) .after,#date.done .before{display:none}
 .muhurat{min-height:44px;margin-bottom:8px}
 .muhurat b,.route b{display:block;font-size:22px}
 #counting h2{margin-top:56px}
 .map{display:block;width:100%;height:240px;margin:22px 0 14px;border:0;border-radius:12px}
 .route{margin-top:26px}
-.hosts{list-style:none;margin:0;padding:0}
-.hosts li{padding:12px 0;border-top:1px solid var(--line)}
-.hosts li:last-child{border-bottom:1px solid var(--line)}
-.family{margin-top:22px;font-size:22px;font-weight:600}
-blockquote{margin:34px 0 0;font:400 27px/1.4 var(--script);color:var(--gold)}
-cite{display:block;margin-top:4px;font:600 18px var(--serif);color:var(--ink)}
-.gap{margin-top:52px}
 .parade{height:190px;overflow:hidden}
 .parade i{display:block;width:1180px;height:100%;background:url(art/procession.webp) left center/590px auto repeat-x;mix-blend-mode:multiply;animation:parade 26s linear infinite}
 @keyframes parade{to{transform:translateX(-590px)}}
-.calls p+p{margin-top:30px}
-.calls b{display:block;font-size:22px;font-weight:600}
-.calls .button{font-variant-numeric:lining-nums;display:block;width:max-content;margin:10px auto 0;letter-spacing:.04em}
 .parade{background:var(--tint)}
 #sound{position:fixed;z-index:4;bottom:16px;right:max(14px,calc(50vw - 226px));width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;background:#fffaf0e6}
 .closed #sound{visibility:hidden}
 #sound svg{display:block}
 #sound path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sound[aria-pressed=true] .off{display:none}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+[lang=en] .shloka{font:500 17px/1.35 var(--serif)}
+.couple{margin-top:26px}
+.couple h2{margin:0;font-size:56px}
+[lang=mr] .couple h2{font-size:46px}
+.couple small{display:block;font:500 18px/1.2 var(--serif);color:var(--ink)}
+.degree{font:500 18px "Cormorant Garamond",serif;color:var(--gold)}
+.amp{font:400 46px/1 "Great Vibes",cursive;color:var(--gold);margin:14px 0 6px}
+.events{padding:64px 18px 46px}
+.events>h2{margin-bottom:30px}
+.event{position:relative;aspect-ratio:3/4.15;margin:0 0 26px;border-radius:999px 999px 18px 18px;background:center bottom/cover;box-shadow:0 12px 26px -14px #2d3c2799}
+.event::after{content:"";position:absolute;inset:9px;border:1.5px solid #c9a95c;border-radius:inherit;border-bottom-left-radius:11px;border-bottom-right-radius:11px;pointer-events:none}
+.event>div{position:absolute;inset:17% 5% auto;color:var(--ink)}
+.event h3{margin:6px 0 8px;font:400 clamp(38px,13vw,50px)/1.1 var(--script);color:var(--deep2)}
+[lang=mr] .event h3{font-size:40px;line-height:1.3}
+.day{font-size:18px}
+.time{font-size:24px;font-weight:600;line-height:1.3}
+.haldi{background-image:url(art/event-haldi.webp)}
+.seemant{background-image:url(art/event-seemant.webp)}
+.sangeet{background-image:url(art/event-sangeet.webp)}
+.wedding{background-image:url(art/event-wedding.webp)}
+.haldi>div,.haldi h3{color:#54330a}
+.seemant>div,.seemant h3{color:#5a2433}
+.sangeet>div{color:#f8f0dc}.sangeet h3{color:#f0d48f}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-24px;width:13px;height:9px;border-radius:80% 10% 80% 10%;background:linear-gradient(120deg,#fffaf2,#eebfbd);animation:fall linear infinite}
+@keyframes fall{0%{transform:none;opacity:0}8%{opacity:.95}85%{opacity:.95}100%{transform:translate(70px,900px) rotate(620deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.petals{display:none}}

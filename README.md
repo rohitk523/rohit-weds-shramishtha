@@ -1,8 +1,10 @@
 # Rohit & Shramishtha
 
-Our wedding invitation:
+Our wedding invitation.
 
-- Marathi: https://rohitk523.github.io/rohit-weds-shramishtha/
-- English: https://rohitk523.github.io/rohit-weds-shramishtha/en/
+| | Marathi | English |
+|---|---|---|
+| Kale side | [/](https://rohitk523.github.io/rohit-weds-shramishtha/) | [/en/](https://rohitk523.github.io/rohit-weds-shramishtha/en/) |
+| Parashar side | [/shramishtha/](https://rohitk523.github.io/rohit-weds-shramishtha/shramishtha/) | [/shramishtha/en/](https://rohitk523.github.io/rohit-weds-shramishtha/shramishtha/en/) |
 
-Plain HTML, CSS and JavaScript. Both pages are generated from one template, so edit the template and not the two `index.html` files.
+Plain HTML, CSS and JavaScript. All four pages are generated from one template, so edit the template and not the `index.html` files.

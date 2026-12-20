@@ -46,6 +46,9 @@ button,.button{font:600 18px var(--serif);cursor:pointer}
 h1{display:grid;font-size:clamp(46px,14.2vw,66px);color:var(--deep);line-height:1}
 h1 em{font-style:normal;font-size:.6em;color:var(--gold);line-height:1.15}
 .sub{font-size:18px}
+.family{font-size:18px;font-weight:600;color:var(--gold)}
+.hero .sub+.family{margin-top:0}
+footer .family{color:var(--shine);margin-bottom:14px}
 .down{position:absolute;bottom:12px;left:50%;translate:-50%;padding:2px 14px;border-radius:20px;background:var(--paper);font-size:15px;animation:nudge 2s infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 

@@ -1,7 +1,8 @@
 :root{color-scheme:light;--script:"Great Vibes","Snell Roundhand",cursive;--serif:"Cormorant Garamond",Georgia,serif}
 :root{--ink:#2f3b2a;--deep:#3f5237;--deep2:#2d3c27;--paper:#f8f3e8;--tint:#e9ebdc;--gold:#80601f;--shine:#d9c48c;--a:#5d7350;--b:#a9ba94;--line:#c3ab72}
 :root[lang=mr]{--script:"Rozha One","Tiro Devanagari Marathi",serif;--serif:"Tiro Devanagari Marathi","Cormorant Garamond",serif}
-:root[lang=hi]{--script:"Rozha One","Tiro Devanagari Hindi",serif;--serif:"Tiro Devanagari Hindi","Cormorant Garamond",serif}
+/* On the Hindi page the Marathi font holds digits only: the Hindi font draws old-style 8 and 9 */
+:root[lang=hi]{--script:"Rozha One","Tiro Devanagari Hindi",serif;--serif:"Tiro Devanagari Marathi","Tiro Devanagari Hindi","Cormorant Garamond",serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep2);color:var(--ink);font:500 19px/1.5 var(--serif);text-align:center;overflow-x:clip}
 body.closed{overflow:hidden;height:100svh}
@@ -98,6 +99,7 @@ footer .quiet{margin:22px auto 14px}
 #sound svg{display:block}
 #sound path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sound[aria-pressed=true] .off{display:none}
+.doha{font-size:clamp(15px,4.7vw,19px);line-height:1.75;color:var(--gold);margin:22px -14px 24px}
 [lang=en] .shloka{font:500 17px/1.35 var(--serif)}
 .events{padding:64px 18px 46px}
 .events>h2{margin-bottom:30px}

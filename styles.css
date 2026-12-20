@@ -99,7 +99,7 @@ footer .quiet{margin:22px auto 14px}
 #sound svg{display:block}
 #sound path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sound[aria-pressed=true] .off{display:none}
-.doha{font-size:clamp(15px,4.7vw,19px);line-height:1.75;color:var(--gold);margin:22px -14px 24px}
+.doha{display:block;margin:6px -20px 0;font-size:clamp(14px,4vw,17px);line-height:1.5;white-space:nowrap}
 [lang=en] .shloka{font:500 17px/1.35 var(--serif)}
 .events{padding:64px 18px 46px}
 .events>h2{margin-bottom:30px}
@@ -120,4 +120,6 @@ footer .quiet{margin:22px auto 14px}
 .petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .petals i{position:absolute;top:-24px;width:13px;height:9px;border-radius:80% 10% 80% 10%;background:linear-gradient(120deg,#fffaf2,#eebfbd);animation:fall linear infinite}
 @keyframes fall{0%{transform:none;opacity:0}8%{opacity:.95}85%{opacity:.95}100%{transform:translate(70px,900px) rotate(620deg);opacity:0}}
+/* Short phones: the Hindi first screen has two more lines, so it closes up below the curtain */
+@media(max-height:720px){[lang=hi] .hero-text{inset:13.5% 15% 33%;gap:4px}[lang=hi] h1{font-size:41px;line-height:1.1}[lang=hi] .doha{margin-top:2px}[lang=hi] .shloka,[lang=hi] .sub,[lang=hi] .family,[lang=hi] .lead{line-height:1.35}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.petals{display:none}}

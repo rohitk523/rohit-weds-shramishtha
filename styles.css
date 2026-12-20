@@ -95,12 +95,6 @@ footer .quiet{margin:22px auto 14px}
 #sound path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sound[aria-pressed=true] .off{display:none}
 [lang=en] .shloka{font:500 17px/1.35 var(--serif)}
-.couple{margin-top:26px}
-.couple h2{margin:0;font-size:56px}
-[lang=mr] .couple h2{font-size:46px}
-.couple small{display:block;font:500 18px/1.2 var(--serif);color:var(--ink)}
-.degree{font:500 18px "Cormorant Garamond",serif;color:var(--gold)}
-.amp{font:400 46px/1 "Great Vibes",cursive;color:var(--gold);margin:14px 0 6px}
 .events{padding:64px 18px 46px}
 .events>h2{margin-bottom:30px}
 .event{position:relative;aspect-ratio:3/4.15;margin:0 0 26px;border-radius:999px 999px 18px 18px;background:center bottom/cover;box-shadow:0 12px 26px -14px #2d3c2799}

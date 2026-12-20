@@ -1,6 +1,10 @@
 // The muhurat: 12:15 in the afternoon, India time.
 const WEDDING = new Date("2027-01-29T12:15:00+05:30");
 
+// Path to the song, for example "music.mp3". Empty means no music and no button.
+const MUSIC = "";
+const VOLUME = 0.6;
+
 const $ = (id) => document.getElementById(id);
 const body = document.body;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,6 +33,33 @@ $("lang").addEventListener("click", () => {
   tick();
 });
 
+// Music starts with the tap on the seal, because phones block sound before one.
+const song = MUSIC ? new Audio(MUSIC) : null;
+let wantsMusic = true;
+
+function playSong() {
+  if (!song || !wantsMusic) return;
+  song.play().catch(() => $("sound").setAttribute("aria-pressed", "false"));
+}
+
+if (song) {
+  song.loop = true;
+  song.volume = VOLUME;
+  $("sound").hidden = false;
+  ["play", "pause"].forEach((type) =>
+    song.addEventListener(type, () => $("sound").setAttribute("aria-pressed", String(!song.paused))),
+  );
+  $("sound").addEventListener("click", () => {
+    wantsMusic = song.paused;
+    if (wantsMusic) playSong();
+    else song.pause();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) song.pause();
+    else if (body.classList.contains("opening")) playSong();
+  });
+}
+
 // Opening: doors swing, curtains gather, then the page is free to scroll.
 const OPENING_MS = still ? 50 : 3900;
 const NAMES_AT_MS = still ? 0 : 2900;
@@ -36,6 +67,7 @@ const NAMES_AT_MS = still ? 0 : 2900;
 function openInvite() {
   if (body.classList.contains("opening")) return;
   body.classList.add("opening");
+  playSong();
   setTimeout(() => body.classList.remove("closed"), NAMES_AT_MS);
   setTimeout(() => body.classList.add("open"), OPENING_MS);
 }

@@ -108,4 +108,13 @@ cite{display:block;margin-top:4px;font:600 18px var(--serif);color:var(--ink)}
 .parade{height:190px;overflow:hidden}
 .parade i{display:block;width:1180px;height:100%;background:url(art/procession.webp) left center/590px auto repeat-x;mix-blend-mode:multiply;animation:parade 26s linear infinite}
 @keyframes parade{to{transform:translateX(-590px)}}
+.calls p+p{margin-top:30px}
+.calls b{display:block;font-size:22px;font-weight:600}
+.calls .button{font-variant-numeric:lining-nums;display:block;width:max-content;margin:10px auto 0;letter-spacing:.04em}
+.parade{background:var(--tint)}
+#sound{position:fixed;z-index:4;bottom:16px;right:max(14px,calc(50vw - 226px));width:48px;height:48px;padding:12px;border:1px solid var(--line);border-radius:50%;background:#fffaf0e6}
+.closed #sound{visibility:hidden}
+#sound svg{display:block}
+#sound path{fill:none;stroke:var(--deep);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .off{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}

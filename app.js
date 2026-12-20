@@ -2,7 +2,7 @@
 const WEDDING = new Date("2027-01-29T12:15:00+05:30");
 
 // Path to the song, for example "music.mp3". Empty means no music and no button.
-const MUSIC = "";
+const MUSIC = "music.mp3";
 const VOLUME = 0.6;
 
 const $ = (id) => document.getElementById(id);

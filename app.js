@@ -71,13 +71,17 @@ $("seal").addEventListener("click", openInvite);
 $("again").addEventListener("click", closeInvite);
 
 // Countdown
-const UNITS = { mr: ["दिवस", "तास", "मिनिटे", "सेकंद"], en: ["Days", "Hours", "Minutes", "Seconds"] };
+const UNITS = {
+  mr: ["दिवस", "तास", "मिनिटे", "सेकंद"],
+  hi: ["दिन", "घंटे", "मिनट", "सेकंड"],
+  en: ["Days", "Hours", "Minutes", "Seconds"],
+};
 
 function tick() {
   const left = Math.floor((WEDDING - Date.now()) / 1000);
   $("counting").hidden = left <= 0;
   if (left <= 0) return;
-  const digits = new Intl.NumberFormat(lang === "mr" ? "mr-IN-u-nu-deva" : "en-IN", { minimumIntegerDigits: 2 });
+  const digits = new Intl.NumberFormat(lang === "en" ? "en-IN" : `${lang}-IN-u-nu-deva`, { minimumIntegerDigits: 2 });
   const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
   $("count").innerHTML = values
     .map((n, i) => `<div><b>${digits.format(n)}</b>${UNITS[lang][i]}</div>`)
